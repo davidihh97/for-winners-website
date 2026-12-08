@@ -26,55 +26,21 @@ Para borrarlas todas:
 npx wrangler d1 execute for-winners-db --remote --command="DELETE FROM reviews WHERE is_test = 1"
 ```
 
-## Reseñas de Google (apagadas: `ENABLE_GOOGLE_REVIEWS = "false"`)
+## Google (gratis, sin API)
+No se usa la API de Google Places: aunque tiene un cupo gratuito, Google exige una cuenta de facturación con tarjeta.
 
-Lo que dice la documentación de Google (revisada el 8 de diciembre de 2026):
-- **Cantidad:** Places API (New) devuelve **como máximo 5 reseñas** por negocio.
-- **Orden:** no tiene opción para ordenarlas ni para pedir más; Google decide cuáles devuelve. La web las mezcla con las tuyas ordenadas por fecha.
-- **Caché:** los términos **prohíben guardar o copiar reseñas** («copy and save business names, addresses, or user reviews»). Solo se puede guardar el Place ID.
-  - Por eso no se guardan ni se actualizan cada 12–24 horas. Se piden a Google en el momento en que alguien ve la sección, así que siempre están al día.
-  - Para no gastar, se piden solo cuando la sección aparece en pantalla, y hay un tope mensual (`GOOGLE_MONTHLY_CAP`, 900 por defecto). Al llegar al tope, la web muestra solo tus reseñas hasta el mes siguiente.
-- **Costo:** pedir reseñas usa el SKU «Place Details Enterprise + Atmosphere», que tiene **1.000 consultas gratis al mes**. Google pide una cuenta de facturación con tarjeta aunque no te cobre.
-- **Atribución, que ya está hecha:**
-  - Foto, nombre y enlace al perfil del autor.
-  - Enlace «Ver en Google Maps» a cada reseña.
-  - El texto «Google Maps».
-  - Fondo distinto al de tus reseñas.
-  - Ninguna lleva correo.
-- **Requisito de Google antes de activar:** el sitio debe tener **Términos de uso y Política de privacidad** públicos que incluyan los de Google. Hoy no existen; hay que crearlos antes de activar.
+Lo que sí está, sin costo:
+- **`GOOGLE_REVIEW_URL`:** es el enlace para que el cliente deje su reseña en Google. Aparece en dos lugares:
+  - En el botón «¿Nos dejas también tu reseña en Google?», después de enviar la reseña en `/resena`.
+  - En la sección de reseñas, como «Déjanos también tu reseña en Google».
+- **Cómo obtenerlo:**
+  - Opción 1: en tu Perfil de Empresa de Google, pulsa **«Pedir reseñas»** y copia el enlace `g.page/r/…`.
+  - Opción 2: usa `https://search.google.com/local/writereview?placeid=TU_PLACE_ID`.
+- **Configurarlo:** en `wrangler.jsonc` → `vars` → `GOOGLE_REVIEW_URL`, y luego publica:
+  ```bash
+  npx wrangler deploy
+  ```
 
-### Paso a paso
-
-1. **Crear el proyecto y activar la facturación**
-   1. Entra a https://console.cloud.google.com con tu cuenta de Google.
-   2. Crea un proyecto, por ejemplo «For Winners web».
-   3. Ve a **Facturación** y vincula una cuenta de facturación con tarjeta. Con el tope del sitio no pasarás del cupo gratis.
-   4. Recomendado: en **Facturación → Presupuestos y alertas**, crea un presupuesto de 1 USD con aviso por correo.
-2. **Activar la API:** ve a **APIs y servicios → Biblioteca**, busca **«Places API (New)»** y pulsa **Habilitar**.
-3. **Crear la clave**
-   1. Ve a **APIs y servicios → Credenciales → Crear credenciales → Clave de API**.
-   2. Edita la clave. En **Restricciones de API**, elige «Restringir clave» y marca solo **Places API (New)**.
-   3. En «Restricciones de aplicación» deja «Ninguna». La clave solo se usa desde el servidor de Cloudflare, cuyas IP cambian.
-   4. Opcional, para más seguridad: en **APIs y servicios → Places API (New) → Cuotas**, baja el límite diario de solicitudes de Place Details a unas 40.
-4. **Obtener tu Place ID**
-   1. Abre el «Place ID Finder»: https://developers.google.com/maps/documentation/places/web-service/place-id
-   2. Busca «For Winners Ibarra» y copia el ID. Empieza con `ChIJ…`.
-5. **Enlace para que dejen reseña:** úsalo para `GOOGLE_REVIEW_URL`. Este puedes configurarlo desde ya.
-   - Opción 1: en tu Perfil de Empresa de Google, pulsa **«Pedir reseñas»** y copia el enlace `g.page/r/…`.
-   - Opción 2: usa `https://search.google.com/local/writereview?placeid=TU_PLACE_ID`.
-6. **Configurar el sitio**
-   1. En `wrangler.jsonc` (sección `vars`), escribe:
-      ```jsonc
-      "ENABLE_GOOGLE_REVIEWS": "false",          // "true" cuando quieras mostrarlas
-      "GOOGLE_PLACE_ID": "ChIJ...",
-      "GOOGLE_REVIEW_URL": "https://g.page/r/.../review"
-      ```
-   2. Guarda la clave como secreto. No va en ningún archivo:
-      ```bash
-      npx wrangler secret put GOOGLE_PLACES_API_KEY
-      ```
-   3. Publica:
-      ```bash
-      npx wrangler deploy
-      ```
-7. **Activar:** cuando tengas los términos y la política de privacidad y suficientes reseñas, cambia `ENABLE_GOOGLE_REVIEWS` a `"true"` y vuelve a ejecutar `npx wrangler deploy`.
+Si en el futuro quieres mostrar automáticamente las reseñas de Google en la web, hay widgets de terceros con plan gratuito, por ejemplo Trustindex o Elfsight.
+- Llevan la marca del proveedor y tienen límites en su plan gratis.
+- Se pegan como «sección con HTML personalizado» desde el Editor de la web del panel, sin tocar código.

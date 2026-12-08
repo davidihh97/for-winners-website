@@ -15,14 +15,9 @@
   // Variables públicas (no secretas). keep_vars: no borra las variables que ya configuraste en el panel de Cloudflare.
   "keep_vars": true,
   "vars": {
-    // Reseñas de Google: cambia a "true" cuando tengas suficientes reseñas (y la clave + Place ID configurados).
-    "ENABLE_GOOGLE_REVIEWS": "false",
-    // Place ID de tu negocio (ver docs/resenas.md). No es secreto.
-    "GOOGLE_PLACE_ID": "",
     // Enlace para que el cliente deje su reseña en Google (botón después de enviar la reseña en /resena).
     "GOOGLE_REVIEW_URL": ""
   },
-  // Secreto (no va aquí): npx wrangler secret put GOOGLE_PLACES_API_KEY
   "d1_databases": [
     {
       "binding": "DB",

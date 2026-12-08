@@ -5,12 +5,12 @@ import { checkEmail } from "./email-check.js";
 import { practiceCatalog, practiceSet } from "./practice.js";
 import { withContent, media, publishedWa } from "./content.js";
 import { quote, quoteForm } from "./quote.js";
-import { REVIEWS_SCHEMA, reviewsConfig, submitReview, notifyReview, publicReviews, googleReviews } from "./reviews.js";
+import { REVIEWS_SCHEMA, reviewsConfig, submitReview, notifyReview, publicReviews } from "./reviews.js";
 
 const DEFAULT_WA = "593999769785";
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
 // Intentos permitidos por IP: evita que alguien automatice la descarga de los bancos de preguntas.
-const LIMITS = { practice: [[3600, 120], [86400, 400]], start: [[3600, 15], [86400, 40]], submit: [[3600, 20]], lead: [[3600, 10]], reviewTry: [[3600, 30]], quote: [[3600, 12], [86400, 30]], review: [[3600, 3], [86400, 6]], google: [[3600, 30]], check: [[3600, 60]] };
+const LIMITS = { practice: [[3600, 120], [86400, 400]], start: [[3600, 15], [86400, 40]], submit: [[3600, 20]], lead: [[3600, 10]], reviewTry: [[3600, 30]], quote: [[3600, 12], [86400, 30]], review: [[3600, 3], [86400, 6]], check: [[3600, 60]] };
 const bad = msg => json({ error: msg }, 400);
 const tooMany = () => json({ error: "Demasiados envíos seguidos. Intenta en unos minutos." }, 429);
 
@@ -143,13 +143,9 @@ async function api(request, env, ctx, url) {
     return json({ min: q.min, max: q.max, lines: q.lines, waUrl: wa });
   }
 
-  // Reseñas: datos del formulario, envío (queda pendiente), aprobadas para la web y reseñas de Google.
+  // Reseñas: datos del formulario, envío (queda pendiente), y aprobadas para la web.
   if (p === "/api/reviews/form" && request.method === "GET") return json(await reviewsConfig(env));
   if (p === "/api/reviews" && request.method === "GET") return json(await publicReviews(env));
-  if (p === "/api/reviews/google" && request.method === "GET") {
-    if (await limited(env, request, "google")) return tooMany();
-    return json(await googleReviews(env));
-  }
   if (p === "/api/reviews" && request.method === "POST") {
     if (await limited(env, request, "reviewTry")) return tooMany();
     const b = await body(request);
