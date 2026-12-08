@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deja tu reseña | For Winners</title>
+<meta name="description" content="Cuéntanos cómo te fue en For Winners. Tu reseña ayuda a otros estudiantes a elegir.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="For Winners">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Deja tu reseña | For Winners">
+<meta property="og:description" content="Cuéntanos cómo te fue en For Winners. Tu reseña ayuda a otros estudiantes a elegir.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/img/fw-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/img/fw-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a111c" media="(prefers-color-scheme: dark)">
+<script type="module" src="/src/main.jsx"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<!--@nav-->
+<main id="main">
+  <section class="hero rv-hero"><div class="wrap">
+    <div class="hero-text">
+      <p class="label">Reseñas</p>
+      <h1>¿Cómo te fue con nosotros?</h1>
+      <p class="lead">Tu opinión ayuda a otros estudiantes a elegir y a nosotros a mejorar. Toma menos de dos minutos.</p>
+    </div>
+
+    <form class="rv-form" data-review-form novalidate>
+      <div class="rv-fields">
+        <label>Nombre y apellido<input name="name" autocomplete="name" maxlength="80" required placeholder="Ej.: María Pérez"></label>
+        <label>Correo<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required placeholder="tucorreo@gmail.com"><small>No se publica. Solo lo usamos si necesitamos confirmar tu reseña.</small></label>
+        <label>Servicio que contrataste<select name="service" required><option value="">Cargando…</option></select></label>
+        <fieldset class="rv-when"><legend>¿Cuándo tomaste el servicio?</legend><div><select name="m" aria-label="Mes" required></select><select name="y" aria-label="Año" required></select></div></fieldset>
+        <fieldset class="rv-rate"><legend>Calificación</legend>
+          <div class="rv-rate-in">
+            <input type="radio" name="rating" id="rv5" value="5"><label for="rv5" title="Excelente"><span class="sr-only">5 estrellas, excelente</span>★</label>
+            <input type="radio" name="rating" id="rv4" value="4"><label for="rv4" title="Muy bueno"><span class="sr-only">4 estrellas, muy bueno</span>★</label>
+            <input type="radio" name="rating" id="rv3" value="3"><label for="rv3" title="Bueno"><span class="sr-only">3 estrellas, bueno</span>★</label>
+            <input type="radio" name="rating" id="rv2" value="2"><label for="rv2" title="Regular"><span class="sr-only">2 estrellas, regular</span>★</label>
+            <input type="radio" name="rating" id="rv1" value="1"><label for="rv1" title="Malo"><span class="sr-only">1 estrella, malo</span>★</label>
+          </div>
+        </fieldset>
+        <label class="rv-wide">Tu reseña<textarea name="body" rows="5" minlength="20" maxlength="1500" required placeholder="¿Qué te gustó? ¿Cómo te ayudó? Ej.: Gracias a los simulacros entré a Medicina en la UTN."></textarea><small class="rv-count" aria-live="polite"></small></label>
+        <label class="rv-check rv-wide"><input type="checkbox" name="consent" required> Autorizo publicar mi nombre y reseña en el sitio.</label>
+        <label class="rv-hp" aria-hidden="true">No llenar<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="rv-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Enviar reseña</button>
+      <p class="rv-note">Revisamos cada reseña antes de publicarla.</p>
+    </form>
+
+    <div class="rv-done" id="rv-done" tabindex="-1" hidden>
+      <p class="rv-ok" aria-hidden="true">✓</p>
+      <h2>¡Gracias<span class="rv-who"></span>!</h2>
+      <p class="lead">Recibimos tu reseña. La publicaremos después de revisarla.</p>
+      <div class="row"><a class="btn rv-google" href="#" target="_blank" rel="noopener" hidden>¿Nos dejas también tu reseña en Google?</a><a class="btn o" href="index.html">Volver al inicio</a></div>
+    </div>
+  </div></section>
+
+  <section id="resenas" hidden><div class="wrap">
+    <h2>Lo que dicen nuestros estudiantes.</h2>
+    <div data-reviews data-reviews-limit="6" data-reviews-hide-empty></div>
+  </div></section>
+</main>
+<!--@footer-->
+<script src="/js/fw-content.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/reviews.js"></script>
+</body>
+</html>

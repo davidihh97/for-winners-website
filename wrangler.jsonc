@@ -12,6 +12,12 @@
     // Las páginas pasan por el Worker para recibir el contenido del panel; css, js e imágenes no.
     "run_worker_first": ["/*", "!/assets/*", "!/js/*", "!/img/*", "!/data/*", "!/media/*", "!/favicon.ico", "!/robots.txt", "!/site.webmanifest"]
   },
+  // Variables públicas (no secretas). keep_vars: no borra las variables que ya configuraste en el panel de Cloudflare.
+  "keep_vars": true,
+  "vars": {
+    // Enlace para que el cliente deje su reseña en Google (botón después de enviar la reseña en /resena).
+    "GOOGLE_REVIEW_URL": ""
+  },
   "d1_databases": [
     {
       "binding": "DB",
