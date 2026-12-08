@@ -1,7 +1,7 @@
 // Ganchos de la portada (uno al azar en cada visita). Para cambiar textos o fotos, edita aquí.
 export const HEROES = [
   { k: "pre", label: "Preuniversitario 2027", hook: "Tu cupo empieza hoy.", lead: "Presencial en Ibarra para la UTN, la Central, la UPEC y Yachay Tech. Virtual para todas las universidades públicas del Ecuador.",
-    facts: ["Grupos reducidos", "Simulacros con el formato real", "Registro Nacional: 24 al 28 de noviembre"], cta: ["preuniversitario.html", "Ver cursos"], alt: ["preuniversitario.html#cronogramas", "Buscar mi universidad"], img: "media/preuniversitario.jpg", alt_img: "Estudiantes rindiendo un examen" },
+    facts: ["Grupos reducidos", "Simulacros con el formato real", "Exámenes de admisión: enero a marzo 2027"], cta: ["preuniversitario.html", "Ver cursos"], alt: ["preuniversitario.html#cronogramas", "Buscar mi universidad"], img: "media/preuniversitario.jpg", alt_img: "Estudiantes rindiendo un examen" },
   { k: "sim", label: "Simuladores de admisión · gratis", hook: "¿Cuánto te falta para tu cupo?", lead: "Mídete en 30 minutos con la estructura y el ritmo del examen real de la Central, la UPEC, Yachay Tech o la UTN.",
     facts: ["Preguntas básicas y avanzadas", "Resultado por sección", "Informe en PDF"], cta: ["simuladores.html", "Hacer un simulador"], alt: ["practica.html", "Practicar por tema"], img: "media/simuladores.jpg", alt_img: "Cronómetro sobre una hoja de examen" },
   { k: "voc", label: "Test vocacional · gratis", hook: "¿Qué carrera es para ti?", lead: "Tus intereses, tu forma de ser y lo que buscas en un trabajo, comparados con 86 carreras de pregrado del Ecuador.",
