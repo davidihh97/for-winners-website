@@ -107,7 +107,7 @@ Los textos, botones, imágenes, precios, preguntas frecuentes, testimonios, avis
 
 ## Puesta en marcha
 ```bash
-npx wrangler d1 migrations apply for-winners-db --remote   # aplica 0002, 0003 y 0004
+npx wrangler d1 migrations apply for-winners-db --remote   # aplica las migraciones pendientes (0002 a 0005)
 npx wrangler deploy
 ```
 
@@ -120,6 +120,9 @@ npx wrangler deploy
 Sin estas variables el sitio funciona igual: cada contacto queda guardado en la base de datos (tablas `assessments` e `inquiries`).
 
 Secreto: `npx wrangler secret put RESEND_API_KEY`.
+
+## Reseñas de clientes
+Formulario `/resena`, moderación en el panel (`admin.forwinnersec.com/resenas`), sección en la portada y reseñas de Google opcionales (`ENABLE_GOOGLE_REVIEWS`). Código: `src/reviews.js`, `public/js/reviews.js`, `web/resena.html`, migración `0005_reviews.sql`. Guía completa, datos de prueba y paso a paso de Google: [docs/resenas.md](docs/resenas.md).
 
 ## Datos de For Winners
 Av. Teodoro Gómez de la Torre 746 y Calixto Miranda, Ibarra, Ecuador · Lunes a sábado, de 9:00 a 20:00 · TikTok e Instagram: @forwinnersec
