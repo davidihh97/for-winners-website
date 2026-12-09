@@ -45,8 +45,11 @@
             <input type="radio" name="rating" id="rv1" value="1"><label for="rv1" title="Malo"><span class="sr-only">1 estrella, malo</span>★</label>
           </div>
         </fieldset>
+        <div class="rv-photo rv-wide"><span class="rv-photo-l">Tu foto (opcional)</span>
+          <div class="rv-photo-row"><label class="rv-photo-prev" for="rv-photo-in" title="Subir foto"></label><div><label class="btn o rv-photo-btn">Elegir foto<input type="file" id="rv-photo-in" name="photo" accept="image/*" class="sr-only"></label> <button type="button" class="linkbtn rv-photo-del" hidden>Quitar</button><small>Aparecerá junto a tu reseña. Si no subes una, mostramos tu inicial.</small></div></div>
+        </div>
         <label class="rv-wide">Tu reseña<textarea name="body" rows="5" minlength="20" maxlength="1500" required placeholder="¿Qué te gustó? ¿Cómo te ayudó? Ej.: Gracias a los simulacros entré a Medicina en la UTN."></textarea><small class="rv-count" aria-live="polite"></small></label>
-        <label class="rv-check rv-wide"><input type="checkbox" name="consent" required> Autorizo publicar mi nombre y reseña en el sitio.</label>
+        <label class="rv-check rv-wide"><input type="checkbox" name="consent" required> Autorizo publicar mi nombre, mi foto (si la subo) y mi reseña en el sitio.</label>
         <label class="rv-hp" aria-hidden="true">No llenar<input name="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <p class="rv-err" role="alert" hidden></p>
@@ -62,10 +65,6 @@
     </div>
   </div></section>
 
-  <section id="resenas" hidden><div class="wrap">
-    <h2>Lo que dicen nuestros estudiantes.</h2>
-    <div data-reviews data-reviews-limit="6" data-reviews-hide-empty></div>
-  </div></section>
 </main>
 <!--@footer-->
 <script src="/js/fw-content.js"></script>

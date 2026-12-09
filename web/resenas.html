@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reseñas | For Winners</title>
+<meta name="description" content="Opiniones de estudiantes de For Winners, centro de tutorías en Ibarra: preuniversitario, nivelación, inglés y asesoría académica.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="For Winners">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Reseñas | For Winners">
+<meta property="og:description" content="Opiniones de estudiantes de For Winners, centro de tutorías en Ibarra: preuniversitario, nivelación, inglés y asesoría académica.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/img/fw-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/img/fw-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a111c" media="(prefers-color-scheme: dark)">
+<script type="module" src="/src/main.jsx"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<!--@nav-->
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <div class="hero-text">
+      <p class="label">Reseñas</p>
+      <h1>Lo que dicen nuestros estudiantes.</h1>
+      <p class="lead">Opiniones reales de quienes estudiaron con nosotros en For Winners.</p>
+      <div class="row" style="justify-content:flex-start"><a class="btn" href="resena.html">Dejar mi reseña</a></div>
+    </div>
+  </div></section>
+
+  <!-- ===== WIDGET DE RESEÑAS DE GOOGLE =====
+       Pega aquí, dentro de <div id="google-widget">, el código que te da el proveedor del widget (Trustindex, Elfsight…).
+       Mientras esté vacío, esta sección no se muestra. Guía: docs/resenas.md -->
+  <section id="resenas-google" class="alt" hidden><div class="wrap">
+    <h2>Reseñas en Google.</h2>
+    <div id="google-widget" class="rv-widget">
+    </div>
+  </div></section>
+
+  <section id="resenas-sitio"><div class="wrap">
+    <h2>Reseñas en nuestro sitio.</h2>
+    <div data-reviews data-reviews-limit="9"></div>
+    <p class="rv-cta"><a class="lk" href="resena.html">¿Estudiaste con nosotros? Deja tu reseña</a></p>
+  </div></section>
+</main>
+<!--@footer-->
+<script>
+// La sección de Google solo aparece cuando pegues el widget dentro de #google-widget.
+(function(){var w=document.getElementById("google-widget");if(w&&w.children.length)document.getElementById("resenas-google").hidden=false})();
+</script>
+<script src="/js/fw-content.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/reviews.js"></script>
+</body>
+</html>
