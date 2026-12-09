@@ -122,7 +122,7 @@ Sin estas variables el sitio funciona igual: cada contacto queda guardado en la 
 Secreto: `npx wrangler secret put RESEND_API_KEY`.
 
 ## Reseñas de clientes
-Formulario `/resena`, moderación en el panel (`admin.forwinnersec.com/resenas`), sección en la portada y enlace gratuito para dejar reseña en Google (`GOOGLE_REVIEW_URL`). Código: `src/reviews.js`, `public/js/reviews.js`, `web/resena.html`, migración `0005_reviews.sql`. Guía completa, datos de prueba y enlace de Google: [docs/resenas.md](docs/resenas.md).
+Formulario `/resena` (con foto opcional), moderación en el panel (`admin.forwinnersec.com/resenas`), reseñas flotantes en la portada que llevan a `/resenas` (todas las reseñas y espacio para el widget de Google) y enlace gratuito para dejar reseña en Google (`GOOGLE_REVIEW_URL`). Código: `src/reviews.js`, `public/js/reviews.js`, `web/resena.html`, `web/resenas.html`, migración `0005_reviews.sql`. Guía completa, datos de prueba y enlace de Google: [docs/resenas.md](docs/resenas.md).
 
 ## Datos de For Winners
 Av. Teodoro Gómez de la Torre 746 y Calixto Miranda, Ibarra, Ecuador · Lunes a sábado, de 9:00 a 20:00 · TikTok e Instagram: @forwinnersec

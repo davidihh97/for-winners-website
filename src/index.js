@@ -5,7 +5,7 @@ import { checkEmail } from "./email-check.js";
 import { practiceCatalog, practiceSet } from "./practice.js";
 import { withContent, media, publishedWa } from "./content.js";
 import { quote, quoteForm } from "./quote.js";
-import { REVIEWS_SCHEMA, reviewsConfig, submitReview, notifyReview, publicReviews } from "./reviews.js";
+import { REVIEWS_SCHEMA, reviewsConfig, submitReview, notifyReview, publicReviews, reviewPhoto } from "./reviews.js";
 
 const DEFAULT_WA = "593999769785";
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
@@ -146,6 +146,7 @@ async function api(request, env, ctx, url) {
   // Reseñas: datos del formulario, envío (queda pendiente), y aprobadas para la web.
   if (p === "/api/reviews/form" && request.method === "GET") return json(await reviewsConfig(env));
   if (p === "/api/reviews" && request.method === "GET") return json(await publicReviews(env));
+  { const m = p.match(/^\/api\/reviews\/photo\/(\d+)$/); if (m && request.method === "GET") return reviewPhoto(env, Number(m[1])); }
   if (p === "/api/reviews" && request.method === "POST") {
     if (await limited(env, request, "reviewTry")) return tooMany();
     const b = await body(request);
@@ -183,7 +184,7 @@ async function limited(env, request, action) {
 async function body(request) {
   try {
     const text = await request.text();
-    if (text.length > 200000) return {};
+    if (text.length > 400000) return {};
     return JSON.parse(text) || {};
   } catch { return {}; }
 }

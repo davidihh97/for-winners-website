@@ -13,9 +13,33 @@
   const initial = n => esc((String(n).trim()[0] || "?").toUpperCase());
   const getJSON = url => fetch(url, { headers: { Accept: "application/json" } }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 
+  const WORD = ["", "Malo", "Regular", "Bueno", "Muy bueno", "Excelente"];
+  const shortName = n => { const w = String(n).trim().split(/\s+/); return w.length > 1 ? `${w[0]} ${w[1][0]}.` : w[0]; };
+  const avatarHtml = (r, cls) => r.photo
+    ? `<img class="${cls}" src="${esc(r.photo)}" alt="" width="64" height="64" loading="lazy" decoding="async">`
+    : `<span class="${cls}" aria-hidden="true">${initial(r.name)}</span>`;
+
+  /* ---------- Portada: reseñas flotantes (llevan a resenas.html, la única página con todas) ----------
+     Computadora: foto, nombre y una palabra (Excelente, Muy bueno…). Celular: solo la foto con sus estrellas. */
+  function mountFloat(el) {
+    const href = el.dataset.reviewsFloat || "resenas.html", max = 12;
+    getJSON("/api/reviews").then(d => {
+      const items = (d.items || []).slice(0, max), section = el.closest("section");
+      if (!items.length) { if (section) section.hidden = true; return; }
+      if (section) section.hidden = false;
+      const s = d.stats;
+      el.innerHTML = `<a class="rvf" href="${esc(href)}" aria-label="Ver todas las reseñas: promedio ${num(s.avg.toFixed(1))} de 5 con ${s.count} reseñas">
+        <div class="rvf-cloud">${items.map((r, i) => `<span class="rvf-chip" style="--d:${(i * 0.7) % 4}s;--t:${5 + (i % 4)}s;--y:${[0, 18, -8, 26, 6, -14][i % 6]}px">
+          ${avatarHtml(r, "rvf-av")}<span class="rvf-txt"><b>${esc(shortName(r.name))}</b><span>${WORD[r.rating]}</span></span>
+          <span class="rvf-st" aria-hidden="true">★ ${r.rating}</span></span>`).join("")}</div>
+        <span class="rvf-foot"><strong>${num(s.avg.toFixed(1))}</strong>${stars(s.avg)}<span>${s.count} ${s.count === 1 ? "reseña" : "reseñas"}</span><span class="rvf-go">Ver todas las reseñas ›</span></span>
+      </a>`;
+    }).catch(() => { const sec = el.closest("section"); if (sec) sec.hidden = true; });
+  }
+
   /* ---------- Sección de reseñas ---------- */
   function card(r) {
-    const avatar = `<span class="rv-av" aria-hidden="true">${initial(r.name)}</span>`;
+    const avatar = avatarHtml(r, "rv-av");
     const name = esc(r.name);
     const long = r.text.length > 260;
     return `<article class="rv-card">
@@ -70,6 +94,24 @@
       form.dataset.google = c.googleReviewUrl || "";
     }).catch(() => { sel.innerHTML = `<option value="">No se pudo cargar la lista</option>`; });
 
+    // Foto opcional: se recorta cuadrada y se reduce a 320×320 en el navegador antes de enviarla.
+    let photo = "";
+    const pIn = form.elements.photo, pPrev = form.querySelector(".rv-photo-prev"), pDel = form.querySelector(".rv-photo-del");
+    const setPrev = () => { pPrev.innerHTML = photo ? `<img src="${photo}" alt="Tu foto">` : `<span aria-hidden="true">+</span>`; pDel.hidden = !photo; };
+    pIn.addEventListener("change", async () => {
+      const file = pIn.files && pIn.files[0]; if (!file) return;
+      if (!/^image\//.test(file.type)) return fail("Elige una imagen (JPG o PNG).");
+      try {
+        const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); });
+        const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas"); c.width = c.height = 320;
+        c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 320, 320);
+        URL.revokeObjectURL(img.src);
+        photo = c.toDataURL("image/jpeg", 0.82); fail(""); setPrev();
+      } catch { fail("No pudimos leer esa imagen. Prueba con otra."); }
+    });
+    pDel.onclick = () => { photo = ""; pIn.value = ""; setPrev(); };
+    setPrev();
+
     const body = form.elements.body, count = form.querySelector(".rv-count");
     const upd = () => { const n = body.value.trim().length; count.textContent = n < 20 ? `Faltan ${20 - n} caracteres` : `${n} / 1500`; count.classList.toggle("ok", n >= 20); };
     body.addEventListener("input", upd); upd();
@@ -82,7 +124,7 @@
         name: f.name.value, email: f.email.value, service: f.service.value,
         rating: Number((form.querySelector('input[name="rating"]:checked') || {}).value || 0),
         body: f.body.value, month: f.y.value && f.m.value ? `${f.y.value}-${f.m.value}` : "",
-        consent: f.consent.checked, website: f.website.value,
+        consent: f.consent.checked, website: f.website.value, photo: photo || undefined,
       };
       if (data.name.trim().length < 3) return fail("Escribe tu nombre."), f.name.focus();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email.trim())) return fail("Escribe un correo válido."), f.email.focus();
@@ -110,6 +152,7 @@
 
   const start = () => {
     document.querySelectorAll("[data-reviews]").forEach(mountList);
+    document.querySelectorAll("[data-reviews-float]").forEach(mountFloat);
     document.querySelectorAll("form[data-review-form]").forEach(mountForm);
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
