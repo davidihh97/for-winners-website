@@ -904,3 +904,28 @@ img.rv-av { padding: 0; }
 .qt-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
 .qt-wa:hover { background: #18773f; border-color: #18773f; }
 .rvf-sec h2 { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* ===== Portada: promoción del preuniversitario (temporada de admisión) ===== */
+.pre-promo { background: var(--wash); }
+.pp-head h2 { max-width: 16ch; }
+.pp-head .label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+.pp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok, #2e9d63); box-shadow: 0 0 0 0 rgba(46, 157, 99, .5); animation: pp-pulse 2s infinite; }
+@keyframes pp-pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 157, 99, .45); } 70% { box-shadow: 0 0 0 9px rgba(46, 157, 99, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 157, 99, 0); } }
+@media (prefers-reduced-motion: reduce) { .pp-dot { animation: none; } }
+.pp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+.pp-mode h3 { font-size: 22px; letter-spacing: -.02em; }
+.pp-mode p, .pp-dates li span { color: var(--mute); }
+.pp-mode:hover { border-color: var(--ink); }
+.pp-dates ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.pp-dates li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pp-dates li:last-child { border-bottom: 0; }
+.pp-dates li span { text-align: right; }
+.pp-dates em { font-style: normal; color: var(--ok, #2e9d63); font-weight: 600; }
+.pp-cta { justify-content: flex-start; margin-top: 32px; }
+.pp-free { margin-top: 18px; font-size: 15px; color: var(--mute); }
+@media (max-width: 960px) { .pp-grid { grid-template-columns: 1fr 1fr; } .pp-dates { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .pp-grid { grid-template-columns: 1fr; } .pp-cta .btn { flex: 1 1 100%; white-space: normal; text-align: center; } }
+
+/* Lista de servicios: etiqueta de temporada */
+.svc-tag { display: inline-block; vertical-align: middle; margin-left: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1; padding: 6px 11px; border-radius: 999px; background: var(--ok, #2e9d63); color: #fff; transform: translateY(-.35em); }
+@media (max-width: 640px) { .svc-tag { font-size: 11px; padding: 4px 8px; margin-left: 8px; } }

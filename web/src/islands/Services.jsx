@@ -4,6 +4,7 @@
 // un toque abre el servicio. Textos, orden, ocultos y fotos se cambian desde el panel (FW_CONTENT.portada).
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { PRE_SEASON, inPreSeason } from "./heroes.js";
 
 const BASE = [
   { k: "pre", link: "preuniversitario.html", text: "Preuniversitario", d: "Cursos · Simuladores · Test vocacional · Guías", img: "media/preuniversitario.jpg" },
@@ -52,7 +53,7 @@ export default function Services() {
         {list.map((s, i) => (
           <li key={s.k} className={i === active ? "on" : ""}>
             <a href={s.link} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(-1)}>
-              <span className="svc-name">{s.text}</span>
+              <span className="svc-name">{s.text}{s.k === "pre" && inPreSeason() && <span className="svc-tag">{PRE_SEASON.tag}</span>}</span>
               <span className="svc-kw">{s.d}</span>
               <svg className="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </a>

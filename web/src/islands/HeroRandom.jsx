@@ -3,7 +3,7 @@
 // Textos, foto/video y qué servicios salen se cambian desde el panel (window.FW_CONTENT.portada).
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { HEROES } from "./heroes.js";
+import { HEROES, inPreSeason } from "./heroes.js";
 
 const lines = v => (Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : []);
 
@@ -37,6 +37,9 @@ function pick() {
   const force = new URLSearchParams(location.search).get("fw-hero");
   const f = force && list.find(h => h.k === force);
   if (f) return f;
+  // En temporada de admisión, el preuniversitario va primero (si no está oculto en el panel).
+  const pre = inPreSeason() && shown.find(h => h.k === "pre");
+  if (pre) return pre;
   let last = "";
   try { last = sessionStorage.getItem("fw-hero") || ""; } catch { /* sin almacenamiento */ }
   const pool = shown.length > 1 ? shown.filter(h => h.k !== last) : shown;
