@@ -323,5 +323,22 @@ window.FWCrono = (function () {
     };
   }
 
-  return { REVISADO, REGISTRO, UNIS, FW, CURSOS, registro, mountRegistro, mountPasos, mountUni, mountTabla, mountAvisos, abrir };
+  // Próximos exámenes con fecha («13 ene al 5 mar 2027», «7 dic 2026 al 4 ene 2027», «10 al 12 feb 2027»).
+  // Devuelve los que aún no terminan, del más cercano al más lejano: [{ s, n, e, desde, hasta, ahora }].
+  const MES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
+  function rangoFechas(txt) {
+    const m = /^(\d{1,2})(?:\s+([a-z]{3}))?(?:\s+(\d{4}))?\s+al\s+(\d{1,2})\s+([a-z]{3})\s+(\d{4})$/i.exec(String(txt || "").trim());
+    if (!m) return null;
+    const y2 = +m[6], mo2 = MES[m[5].toLowerCase()], mo1 = m[2] ? MES[m[2].toLowerCase()] : mo2;
+    if (mo1 == null || mo2 == null) return null;
+    const y1 = m[3] ? +m[3] : (mo1 > mo2 ? y2 - 1 : y2);
+    return { desde: new Date(y1, mo1, +m[1]), hasta: new Date(y2, mo2, +m[4], 23, 59) };
+  }
+  function proximos(n = 4, hoy = new Date()) {
+    return UNIS.map(u => ({ u, r: rangoFechas(u.e) })).filter(x => x.r && x.r.hasta >= hoy)
+      .sort((a, b) => a.r.desde - b.r.desde).slice(0, n)
+      .map(({ u, r }) => ({ s: u.s, n: u.n, e: u.e, desde: r.desde, hasta: r.hasta, ahora: r.desde <= hoy }));
+  }
+
+  return { REVISADO, REGISTRO, UNIS, FW, CURSOS, registro, proximos, mountRegistro, mountPasos, mountUni, mountTabla, mountAvisos, abrir };
 })();

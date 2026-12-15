@@ -46,6 +46,25 @@
     <a class="cue" href="#servicios" data-scroll="#servicios"><span>Desliza para ver todos los servicios</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div></section>
 
+  <!-- Promoción del preuniversitario: se oculta sola después de data-until (fin de la temporada de admisión). -->
+  <section class="pre-promo" id="preuniversitario" data-until="2027-03-07"><div class="wrap">
+    <div class="pp-head">
+      <p class="label"><span class="pp-dot" aria-hidden="true"></span>Preuniversitario 2027 · Inscripciones abiertas</p>
+      <h2>Prepárate para tu examen de admisión.</h2>
+      <p class="lead">Simulacros con el formato real, grupos reducidos y un profesor que revisa cada error contigo.</p>
+    </div>
+    <div class="pp-grid">
+      <a class="card pp-mode" href="preuniversitario.html#universidad"><span class="us-badge">Presencial en Ibarra</span><h3>UTN, Central, UPEC y Yachay Tech</h3><p>Clases en nuestro centro, intensivo o regular, en la mañana o en la tarde.</p><span class="more">Ver cursos presenciales</span></a>
+      <a class="card pp-mode" href="preuniversitario.html#cronogramas"><span class="us-badge">Virtual por módulos</span><h3>34 universidades e institutos públicos</h3><p>Clases en línea con el temario de tu examen: eliges solo los módulos que te faltan.</p><span class="more">Buscar mi universidad</span></a>
+      <div class="card pp-dates" hidden><h3>Próximos exámenes</h3><ul id="pp-list"></ul><a class="more" href="preuniversitario.html#fechas">Ver todas las fechas</a></div>
+    </div>
+    <div class="row pp-cta">
+      <a class="btn" id="pp-wa" href="contacto.html" target="_blank" rel="noopener">Reservar mi cupo por WhatsApp</a>
+      <a class="btn o" href="preuniversitario.html">Ver cursos y precios</a>
+    </div>
+    <p class="pp-free">Gratis para empezar: <a class="lk" href="simuladores.html">simulador de admisión</a> · <a class="lk" href="test-vocacional.html">test vocacional</a> · <a class="lk" href="guias.html">guías de admisión</a></p>
+  </div></section>
+
   <section class="landing-services" id="servicios"><div class="wrap">
     <h2 class="sr-only">Servicios</h2>
     <div id="menu" data-island="Services">
@@ -69,6 +88,21 @@
 <script src="/js/fw-content.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/reviews.js"></script>
+<script src="/js/cronogramas.js"></script>
+<script>
+/* Promoción del preuniversitario en la portada: fechas de examen más cercanas (de cronogramas.js) y WhatsApp. */
+(function(){
+  const sec=document.getElementById("preuniversitario");if(!sec)return;
+  const until=sec.dataset.until;
+  if(until&&new Date()>new Date(until+"T23:59:59")){sec.hidden=true;return}
+  const w=document.getElementById("pp-wa");
+  if(typeof wa==="function")w.href=wa("Hola For Winners, quiero reservar mi cupo en el preuniversitario 2027. Mi universidad es: ");
+  const C=window.FWCrono;if(!C||!C.proximos)return;
+  const list=C.proximos(4);if(!list.length)return;
+  document.getElementById("pp-list").innerHTML=list.map(x=>`<li><b>${fwEsc(x.s)}</b><span>${x.ahora?'<em>En curso</em> · ':""}${fwEsc(x.e)}</span></li>`).join("");
+  sec.querySelector(".pp-dates").hidden=false;
+})();
+</script>
 
 </body>
 </html>

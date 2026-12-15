@@ -82,10 +82,10 @@ if(TESTI.length){$("#resultados").hidden=false;$("#testi").innerHTML=TESTI.map(t
 })();
 
 /* ===== AVISO DEL REGISTRO NACIONAL =====
-   Barra superior en todas las páginas (menos la portada) hasta que cierre el Registro Nacional.
-   Al cambiar las fechas, actualiza también REGISTRO en js/cronogramas.js. */
-let AVISO={hasta:new Date(2026,10,28,23,59),texto:"Registro Nacional 2027: del 24 al 28 de noviembre. Es gratis y obligatorio.",link:"preuniversitario.html#fechas",linkLabel:"Ver fechas y cómo hacerlo",id:"aviso-rn-2027"};
-if(FWC.aviso){const a=FWC.aviso;AVISO=a.enabled&&a.texto?{hasta:a.hasta?new Date(a.hasta+"T23:59:59"):new Date(8.64e15),texto:a.texto,link:a.link||"",linkLabel:a.linkLabel||"Ver más",id:"aviso-"+(a.id||"panel")}:null}
+   Barra superior en todas las páginas hasta la fecha «hasta». Se cambia aquí o desde el panel (Aviso superior). */
+let AVISO={hasta:new Date(2027,2,7,23,59),texto:"Preuniversitario 2027: inscripciones abiertas. Exámenes de admisión de enero a marzo.",link:"preuniversitario.html#fechas",linkLabel:"Ver fechas y cursos",id:"aviso-pre-2027"};
+// El aviso del panel reemplaza al de aquí mientras esté vigente; si ya venció, vuelve el de aquí.
+if(FWC.aviso){const a=FWC.aviso;const p=a.enabled&&a.texto?{hasta:a.hasta?new Date(a.hasta+"T23:59:59"):new Date(8.64e15),texto:a.texto,link:a.link||"",linkLabel:a.linkLabel||"Ver más",id:"aviso-"+(a.id||"panel")}:null;if(!p&&!a.enabled)AVISO=null;else if(p&&new Date()<=p.hasta)AVISO=p}
 (function(){
   const nav=document.querySelector("body>nav");
   if(!AVISO)return;
